@@ -1,0 +1,84 @@
+name: 📦 Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version (e.g., v0.0.2)'
+        required: true
+        type: string
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write # Required for PyPI Trusted Publishers
+
+    environment:
+      name: pypi
+      url: https://pypi.org/project/ezpzcv/
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential python3-all debhelper dh-python
+
+      - name: Install build tools and stdeb
+        run: |
+          pip install build stdeb>=0.11
+
+      - name: Build PyPI Package (sdist & wheel)
+        run: |
+          python3 -m build
+
+      - name: Build .deb package
+        run: |
+          python3 setup.py --command-packages=stdeb.command bdist_deb
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+
+      - name: Get version
+        id: get_version
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "version=${{ inputs.version }}" >> $GITHUB_OUTPUT
+          else
+            echo "version=${GITHUB_REF#refs/tags/}" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Extract release notes
+        id: extract_release_notes
+        # Simple extraction: Find the version header and read until the next header
+        run: |
+          VERSION="${{ steps.get_version.outputs.version }}"
+          # Remove 'v' prefix if present for matching in changelog (e.g. v1.0.0 -> 1.0.0)
+          CLEAN_VERSION="${VERSION#v}"
+
+          # Extract the section from CHANGELOG.md
+          # This awk command looks for "## [VERSION]" and prints lines until the next "## "
+          awk -v ver="\\\\[$CLEAN_VERSION\\\\]" '/^## / { if (p) { exit }; if ($0 ~ ver) { p=1; next } } p' CHANGELOG.md > RELEASE_NOTES.md
+
+          # Check if RELEASE_NOTES is empty, if so, use a default message
+          if [ ! -s RELEASE_NOTES.md ]; then
+            echo "Release $VERSION" > RELEASE_NOTES.md
+          fi
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v1
+        with:
+          tag_name: ${{ steps.get_version.outputs.version }}
+          name: Release ${{ steps.get_version.outputs.version }}
+          body_path: RELEASE_NOTES.md
+          files: |
+            deb_dist/*.deb
+            dist/*
+          draft: false
+          prerelease: false

@@ -1,0 +1,30 @@
+name: Build Debian Package
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-deb:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential python3-all debhelper dh-python
+
+      - name: Install stdeb
+        run: |
+          pip install stdeb>=0.11
+
+      - name: Build .deb package
+        run: |
+          python3 setup.py --command-packages=stdeb.command bdist_deb
+
+      - name: Upload .deb artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ezpzcv-deb
+          path: deb_dist/*.deb

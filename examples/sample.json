@@ -1,0 +1,168 @@
+{
+  "p_info": {
+    "name": "Sarah Jenkins",
+    "email": "sarah.jenkins@example.com",
+    "phone": "+1 (555) 010-5678",
+    "linkedin": "linkedin.com/in/sarahjenkins-rn"
+  },
+
+  "job_target": {
+    "code": "NURSE001",
+    "date_entered": "20260201",
+    "date_cutoff": "TBD",
+    "role": "Charge Nurse",
+    "company": "General Hospital",
+    "company_url": "https://generalhospital.example.com",
+    "company_linkedin": "https://www.linkedin.com/company/general-hospital-example",
+    "role_linkedin": "https://www.linkedin.com/jobs/view/nurse-example",
+    "role_company_link": "https://careers.generalhospital.example.com/job/5678",
+    "recruiter": "TBD",
+    "recruiter_linkedin": "TBD",
+    "researched": "TODO",
+    "custom_resume": "TODO",
+    "custom_cover": "TODO",
+    "date_applied": "TODO",
+    "message_recuiter": "TODO",
+    "follow_up_email": "TODO",
+    "notes": "Applying for the Charge Nurse position in the ICU."
+  },
+
+  "section_titles": {
+    "skills": "Skills",
+    "experience": "Recent Experience",
+    "volunteering": "Volunteering",
+    "education": "Education",
+    "certifications": "Recent Industry Certifications"
+  },
+
+  "font_sizes": {
+    "name": 25,
+    "role": 17,
+    "section_header": 14,
+    "body": 12
+  },
+
+  "summary": "Compassionate and dedicated Registered Nurse with over 10 years of experience in acute care and ICU settings. Proven track record of delivering high-quality patient care, leading nursing teams, and maintaining strict adherence to clinical protocols. Comanche committed to patient advocacy and continuous improvement in healthcare delivery.",
+
+  "skills": {
+      "Clinical Care": [
+        "Critical Care Nursing",
+        "Patient Triage",
+        "Medication Administration",
+        "Vital Signs Monitoring",
+        "Wound Care",
+        "IV Therapy"
+      ],
+      "Equipment & Technology": [
+        "Electronic Health Records (Epic, Cerner)",
+        "Cardiac Monitors",
+        "Ventilators",
+        "Infusion Pumps",
+        "Telemetry Systems"
+      ],
+      "Soft Skills": [
+        "Patient Advocacy",
+        "Team Leadership",
+        "Crisis Management",
+        "Communication",
+        "Empathy"
+      ],
+      "Compliance & Safety": [
+        "HIPAA Regulations",
+        "Infection Control",
+        "OSHA Standards",
+        "JCAHO Accreditation",
+        "Patient Safety Protocols"
+      ]
+    },
+
+  "experience": [
+    {
+      "title": "Senior Staff Nurse - ICU",
+      "company": "City Medical Center",
+      "website": "citymedical.example.com",
+      "duration": "June 2018 - Present",
+      "location": "New York, NY",
+      "summary": "Provide comprehensive care to critically ill patients in a high-volume Intensive Care Unit.",
+      "responsibilities": [
+        "Manage care for post-operative open-heart surgery patients, ensuring stable hemodynamics and pain management.",
+        "Serve as Preceptor for new nursing graduates, guiding them through clinical orientation and skills competency.",
+        "Participate in rapid response teams for medical emergencies throughout the hospital."
+      ]
+    },
+    {
+      "title": "Registered Nurse - Med/Surg",
+      "company": "Suburban Community Hospital",
+      "website": "suburbanhospital.example.com",
+      "duration": "May 2015 - May 2018",
+      "location": "White Plains, NY",
+      "summary": "Delivered patient-centered care on a busy medical-surgical unit.",
+      "responsibilities": [
+        "Administered medications and treatments in accordance with physician orders.",
+        "Educated patients and families on disease management and discharge planning."
+      ]
+    },
+    {
+      "title": "Staff Nurse - Emergency Department",
+      "company": "Regional Medical Center",
+      "website": "regionalmedical.example.com",
+      "duration": "June 2013 - April 2015",
+      "location": "Newark, NJ",
+      "summary": "Provided emergency care in a fast-paced Level II Trauma Center.",
+      "responsibilities": [
+        "Performed rapid patient assessments and triage for incoming emergency cases.",
+        "Administered emergency medications and treatments under high-pressure conditions.",
+        "Maintained proficiency in emergency procedures including CPR, defibrillation, and airway management."
+      ]
+    }
+  ],
+
+  "volunteering": [
+    {
+      "title": "Senior Staff Nurse - ICU",
+      "company": "City Medical Center",
+      "website": "citymedical.example.com",
+      "duration": "June 2018 - Present",
+      "location": "New York, NY",
+      "summary": "Provide comprehensive care to critically ill patients in a high-volume Intensive Care Unit.",
+      "responsibilities": [
+        "Manage care for post-operative open-heart surgery patients, ensuring stable hemodynamics and pain management.",
+        "Serve as Preceptor for new nursing graduates, guiding them through clinical orientation and skills competency.",
+        "Participate in rapid response teams for medical emergencies throughout the hospital."
+      ]
+    }
+  ],
+
+  "certifications": [
+    {
+      "cert": "Registered Nurse (RN) License",
+      "year": "Active"
+    },
+    {
+      "cert": "Basic Life Support (BLS)",
+      "year": "2025"
+    },
+    {
+      "cert": "Advanced Cardiovascular Life Support (ACLS)",
+      "year": "2024"
+    },
+    {
+      "cert": "Critical Care Registered Nurse (CCRN)",
+      "year": "2023"
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor of Science in Nursing (BSN)",
+      "institution": "State University Nursing School",
+      "duration": "2011 - 2015",
+      "summary": "Graduated with Honors. Member of Sigma Theta Tau International Honor Society of Nursing."
+    },
+    {
+      "degree": "Associate Degree in Nursing (ADN)",
+      "institution": "Community College of Health Sciences",
+      "duration": "2009 - 2011",
+      "summary": "Dean's List. Completed clinical rotations in medical-surgical and pediatric units."
+    }
+  ]
+}
